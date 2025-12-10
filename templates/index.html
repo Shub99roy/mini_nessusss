@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MINI-NESSUS | INITIALIZE</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body class="matrix-bg">
+    <div class="container">
+        <div class="cyber-box">
+            <h1 class="glitch-header">SYSTEM_INIT</h1>
+            <form method="POST">
+                <div class="input-group">
+                    <span class="label">// TARGET_DESIGNATION</span>
+                    <input type="text" name="target" placeholder="127.0.0.1" required autofocus autocomplete="off">
+                </div>
+                
+                <div class="input-group">
+                    <span class="label">// OPERATIONAL_MODE</span>
+                    <select name="scan_type">
+                        <option value="quick">PROTOCOL_A (QUICK)</option>
+                        <option value="full">PROTOCOL_B (DEEP_AUDIT)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-cyber">EXECUTE SEQUENCE</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

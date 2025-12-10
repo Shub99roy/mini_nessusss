@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SCANNING...</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body class="matrix-bg">
+    <div class="container">
+        <div class="terminal-wrapper" id="terminal">
+            <div class="log-line">> ESTABLISHING UPLINK...</div>
+            </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            var socket = io();
+            var terminal = document.getElementById('terminal');
+
+            
+            socket.on('connect', function() {
+                socket.emit('start_scan', {
+                    target: '{{ target }}', 
+                    scan_type: '{{ scan_type }}'
+                });
+            });
+
+            socket.on('log', function(msg) {
+                var p = document.createElement('div');
+                p.className = 'log-line';
+                
+                // Coloring logic based on content
+                if(msg.data.includes('[+]')) p.classList.add('highlight');
+                if(msg.data.includes('[!]')) p.classList.add('danger');
+                if(msg.data.includes('[*]')) p.classList.add('warning');
+
+                p.innerText = msg.data;
+                terminal.appendChild(p);
+                terminal.scrollTop = terminal.scrollHeight; 
+            });
+
+            socket.on('redirect', function(msg) {
+                var p = document.createElement('div');
+                p.className = 'log-line highlight';
+                p.innerText = "> SCAN COMPLETE. RENDERING REPORT...";
+                terminal.appendChild(p);
+                
+                setTimeout(function() {
+                    window.location.href = msg.url;
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>

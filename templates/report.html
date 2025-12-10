@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>REPORT | {{ target }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container" style="display: block; overflow-y: auto; padding-top: 50px;">
+        <div style="text-align: center; margin-bottom: 40px;">
+            <h1 class="glitch-header">DIAGNOSTIC_REPORT</h1>
+            <h3>TARGET: <span style="color:white">{{ target }}</span></h3>
+            <a href="/" class="btn-cyber" style="padding: 10px 20px; display:inline-block; width: auto; text-decoration: none;">NEW_TARGET</a>
+        </div>
+
+        <div class="report-grid" style="margin: 0 auto;">
+            <div class="panel">
+                <h2>> NETWORK_TOPOLOGY</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>PORT</th>
+                            <th>STATE</th>
+                            <th>SERVICE</th>
+                            <th>VERSION</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if nmap %}
+                            {% for item in nmap %}
+                            <tr>
+                                <td class="highlight">{{ item.port }}</td>
+                                <td style="color: {{ 'red' if 'open' in (item.state|string) else 'grey' }}">
+                                    {{ item.state|upper }}
+                                </td>
+                                <td>{{ item.name }}</td>
+                                <td>{{ item.version }}</td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr><td colspan="4" style="text-align:center; color:#666;">NO_OPEN_PORTS_DETECTED</td></tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+
+            {% if nikto %}
+            <div class="panel">
+                <h2>> WEB_VULNERABILITIES</h2>
+                <pre style="white-space: pre-wrap; color: #ccc; font-size: 0.9rem;">{{ nikto }}</pre>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
